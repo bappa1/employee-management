@@ -1,15 +1,22 @@
 package com.bappa.employee_management.model;
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
-
+@Entity
+@Table(name="employees")
 public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotBlank(message = "Name cannot be blank")
+    @Column(name="name")
     private String name;
     @NotBlank(message = "Department Name cannot be blank")
+    @Column(name="department")
     private String department;
     @Positive(message = "Salary must be greater than zero")
+    @Column(name="salary")
     private double salary;
 
     public Employee() {
