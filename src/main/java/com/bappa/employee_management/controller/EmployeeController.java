@@ -21,10 +21,11 @@ public class EmployeeController {
     public List<Employee> getAllEmployees(){
         return employeeService.getAllEmployees();
     }
+    /*
     @GetMapping("/employees/{id}")
     public Employee getEmployeeById(@PathVariable Long id){
         return employeeService.getEmployeeById(id);
-    }
+    }*/
 
     /*@PostMapping("/employees")
     public Employee addEmployee(@RequestBody Employee employee){
@@ -37,16 +38,16 @@ public class EmployeeController {
         return new ResponseEntity<>(savedEmployee, HttpStatus.CREATED);
     }
 
-    @PutMapping("/employees/{id}")
+    /*@PutMapping("/employees/{id}")
     public ResponseEntity<Employee> updateEmployee(@PathVariable Long id,
                                                    @Valid @RequestBody Employee employee){
         Employee updateEmployee = employeeService.updatedEmployee(id, employee);
         return ResponseEntity.ok(updateEmployee);
-    }
+    }*/
 
-    @DeleteMapping("/employees/{id}")
+    /*@DeleteMapping("/employees/{id}")
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id){
         employeeService.deleteEmployee(id);
         return ResponseEntity.noContent().build();
-    }
+    }*/
 }

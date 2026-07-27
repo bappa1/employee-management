@@ -83,4 +83,8 @@ public class EmployeeService {
     public Employee addEmployee(Employee employee){
         return employeeRepository.save(employee);
     }
+
+    public List<Employee> getAllEmployees(){
+        return employeeRepository.findAll();
+    }
 }
