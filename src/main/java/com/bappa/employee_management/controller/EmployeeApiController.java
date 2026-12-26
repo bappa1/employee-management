@@ -1,11 +1,13 @@
 package com.bappa.employee_management.controller;
 
+import com.bappa.employee_management.exception.EmployeeNotFoundException;
 import com.bappa.employee_management.model.EmployeeApi;
 import com.bappa.employee_management.service.EmployeeApiService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -25,11 +27,18 @@ public class EmployeeApiController {
         return ResponseEntity.ok(employees);
     }
     // GET - Retrieve employee by ID
-    @GetMapping("/{id}")
+    /*@GetMapping("/{id}")
     public ResponseEntity<EmployeeApi> getEmployeeById(@PathVariable Long id) {
         return employeeApiService.getEmployeeById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }*/
+    @GetMapping("/{id}")
+    public ResponseEntity<EmployeeApi> getEmployeeById(@PathVariable Long id) {
+        EmployeeApi employee = employeeApiService.getEmployeeById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException(
+                        HttpStatus.NOT_FOUND, "Employee not found with id: " + id));
+        return ResponseEntity.ok(employee);
     }
     // POST - Add employee
     @PostMapping
