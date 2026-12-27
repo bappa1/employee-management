@@ -53,4 +53,4 @@ jobs:
             docker pull ${{ secrets.DOCKER_USERNAME }}/employee-management:latest
             docker stop employee-app || true
             docker rm employee-app || true
-            docker run -d --name employee-app -p 8080:8080 --env-file .env ${{ secrets.DOCKER_USERNAME }}/employee-management:latest
+            docker run -d --name employee-app --network emp-net -p 8080:8080 --env-file .env ${{ secrets.DOCKER_USERNAME }}/employee-management:latest
